@@ -38,7 +38,7 @@ const Statistics = ({ good, neutral, bad, total, average, positive }) => {
     <StatisticLine text="bad" value={bad} />
     <StatisticLine text="all" value={total} />
     <StatisticLine text="average" value={average} />
-    <StatisticLine text="positive" value={positive + ' %'} />
+   <StatisticLine text="positive" value={`${positive} %`} />
   </tbody>
 </table>
     </div>
