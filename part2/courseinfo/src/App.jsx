@@ -10,21 +10,30 @@ const Part = ({ part }) => {
   )
 }
 
-const Content = ({ parts }) => {
+const Content = ({ course }) => {
   return (
     <div>
-      {parts.map(part => (
+      {course.parts.map(part => (
         <Part key={part.id} part={part} />
       ))}
     </div>
   )
 }
 
+const Total = ({ course }) => {
+  const total = course.parts.reduce((sum, part) => {
+    return sum + part.exercises
+  }, 0)
+
+  return <p><b>Total of {total} exercises</b></p>
+}
+
 const Course = ({ course }) => {
   return (
     <div>
       <Header course={course} />
-      <Content parts={course.parts} />
+      <Content course={course} />
+      <Total course={course} />
     </div>
   )
 }
